@@ -1,0 +1,8 @@
+{
+  "name": "K Downpub",
+  "description": "An offline-capable PWA for gathering stories from 41 sources, utilizing integrated WebToEpub and Hako engines for EPUB creation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

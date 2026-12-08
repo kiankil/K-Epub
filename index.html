@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>K Reader Web Collector</title>
+    <meta name="description" content="Trình đọc và lưu trữ tiểu thuyết thành EPUB chuyên nghiệp với kiến trúc Dual Engine (Hako & WebToEpub), hỗ trợ offline và tối ưu cho iPhone Safari PWA." />
+    <meta property="og:title" content="K Reader Web Collector" />
+    <meta property="og:description" content="Trình đọc và lưu trữ tiểu thuyết thành EPUB chuyên nghiệp với kiến trúc Dual Engine (Hako & WebToEpub), hỗ trợ offline và tối ưu cho iPhone Safari PWA." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="K Reader" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Gracefully ignore Vite HMR WebSocket connection errors in preview/sandbox
+      window.addEventListener('unhandledrejection', function(event) {
+        var msg = event && event.reason && (event.reason.message || String(event.reason));
+        var stack = event && event.reason && event.reason.stack;
+        if (
+          (msg && (msg.indexOf('WebSocket') !== -1 || msg.indexOf('closed without opened') !== -1)) ||
+          (stack && (stack.indexOf('@vite/client') !== -1 || stack.indexOf('client.mjs') !== -1))
+        ) {
+          event.preventDefault();
+        }
+      });
+      window.addEventListener('error', function(event) {
+        var filename = event && event.filename;
+        var msg = event && event.message;
+        if (
+          (filename && (filename.indexOf('@vite/client') !== -1 || filename.indexOf('client.mjs') !== -1)) ||
+          (msg && (msg.indexOf('WebSocket') !== -1 || msg.indexOf('closed without opened') !== -1))
+        ) {
+          event.preventDefault();
+        }
+      });
+    </script>
+    <style>
+      /* Prevent mobile iOS Safari from auto-zooming on input focus */
+      @media screen and (max-width: 767px) {
+        input, select, textarea {
+          font-size: 16px !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
