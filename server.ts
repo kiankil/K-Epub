@@ -11,7 +11,6 @@ import os from 'os';
 import { exec } from 'child_process';
 import { promisify } from 'util';
 import http from 'http';
-import { createServer as createViteServer } from 'vite';
 import { SOURCES_REGISTRY, findSourceByUrl } from './src/engines/sourcesRegistry';
 import { sortChaptersInReadingOrder } from './src/utils/chapterClassifier';
 import { sanitizeVietnameseText, sanitizeVietnameseHtml } from './src/utils/vietnameseSanitizer';
@@ -1285,6 +1284,7 @@ async function startServer() {
   const httpServer = http.createServer(app);
 
   if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
@@ -1310,9 +1310,11 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('[K Reader Full-Stack] Server launch failed:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('[K Reader Full-Stack] Server launch failed:', err);
+    process.exit(1);
+  });
+}
 
 export default app;
